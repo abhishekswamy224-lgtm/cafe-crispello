@@ -1,0 +1,1270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cafe Crispello – Rooftop Pizza & Pasta in Bidar</title>
+    <meta name="description" content="Cozy rooftop café in Bidar, Karnataka. Authentic pizza, pasta, and burgers with family-friendly vibes. Open daily, ₹200–400 per person.">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* === CSS VARIABLES === */
+        :root {
+            --color-charcoal: #1E1B16;
+            --color-brown: #332417;
+            --color-gold: #E8A33D;
+            --color-soft-gold: #F3C57A;
+            --color-cream: #F6EFE2;
+            --color-green: #5B7052;
+            --color-rust: #B0452E;
+            
+            --font-display: 'Fraunces', serif;
+            --font-body: 'Work Sans', sans-serif;
+            
+            --transition: all 0.3s ease;
+            --transition-fast: all 0.15s ease;
+        }
+
+        /* === RESET & BASE === */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-body);
+            color: var(--color-charcoal);
+            background-color: #fff;
+            line-height: 1.6;
+        }
+
+        a {
+            color: var(--color-gold);
+            text-decoration: none;
+            transition: var(--transition-fast);
+        }
+
+        a:hover {
+            color: var(--color-soft-gold);
+        }
+
+        button {
+            font-family: var(--font-body);
+            cursor: pointer;
+            border: none;
+            transition: var(--transition);
+            font-weight: 600;
+        }
+
+        /* Respect reduced motion */
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
+
+        /* === STICKY NAVIGATION === */
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 999;
+            background-color: var(--color-charcoal);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+            padding: 1rem 2rem;
+        }
+
+        nav .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        nav .logo {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--color-gold);
+            white-space: nowrap;
+        }
+
+        nav .links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+            align-items: center;
+            flex: 1;
+        }
+
+        nav .links a {
+            color: var(--color-cream);
+            font-size: 0.95rem;
+            font-weight: 500;
+            position: relative;
+            padding-bottom: 0.25rem;
+        }
+
+        nav .links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--color-gold);
+            transition: width 0.3s ease;
+        }
+
+        nav .links a:hover::after {
+            width: 100%;
+        }
+
+        nav .order-btn {
+            background-color: var(--color-gold);
+            color: var(--color-charcoal);
+            padding: 0.6rem 1.5rem;
+            border-radius: 4px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        nav .order-btn:hover {
+            background-color: var(--color-soft-gold);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(232, 163, 61, 0.3);
+        }
+
+        /* Mobile menu toggle */
+        nav .menu-toggle {
+            display: none;
+            background: none;
+            color: var(--color-gold);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        @media (max-width: 768px) {
+            nav .menu-toggle {
+                display: block;
+            }
+
+            nav .links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                flex-direction: column;
+                gap: 0;
+                background-color: var(--color-brown);
+                padding: 1rem;
+            }
+
+            nav .links.active {
+                display: flex;
+            }
+
+            nav .links a {
+                display: block;
+                padding: 0.75rem 0;
+                border-bottom: 1px solid rgba(232, 163, 61, 0.1);
+            }
+
+            nav {
+                padding: 0.75rem 1rem;
+            }
+
+            nav .container {
+                padding: 0;
+            }
+
+            nav .logo {
+                font-size: 1.25rem;
+            }
+        }
+
+        /* === HERO SECTION === */
+        .hero {
+            background-color: var(--color-charcoal);
+            color: var(--color-cream);
+            padding: 6rem 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 30px;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 30"><circle cx="50" cy="15" r="3" fill="%23E8A33D" opacity="0.8"/><circle cx="150" cy="15" r="3" fill="%23F3C57A" opacity="0.6"/><circle cx="250" cy="15" r="3" fill="%23E8A33D" opacity="0.8"/><circle cx="350" cy="15" r="3" fill="%23F3C57A" opacity="0.6"/><circle cx="450" cy="15" r="3" fill="%23E8A33D" opacity="0.8"/><circle cx="550" cy="15" r="3" fill="%23F3C57A" opacity="0.6"/><circle cx="650" cy="15" r="3" fill="%23E8A33D" opacity="0.8"/><circle cx="750" cy="15" r="3" fill="%23F3C57A" opacity="0.6"/><circle cx="850" cy="15" r="3" fill="%23E8A33D" opacity="0.8"/><circle cx="950" cy="15" r="3" fill="%23F3C57A" opacity="0.6"/><circle cx="1050" cy="15" r="3" fill="%23E8A33D" opacity="0.8"/><circle cx="1150" cy="15" r="3" fill="%23F3C57A" opacity="0.6"/></svg>') repeat-x center;
+            background-size: auto 100%;
+            animation: twinkle 3s ease-in-out infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.6; }
+            50% { opacity: 1; }
+        }
+
+        .hero .container {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+            padding-top: 2rem;
+        }
+
+        .hero h1 {
+            font-family: var(--font-display);
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--color-gold);
+            line-height: 1.2;
+        }
+
+        .hero .subheading {
+            font-size: 1.25rem;
+            margin-bottom: 2rem;
+            color: var(--color-cream);
+            opacity: 0.95;
+        }
+
+        .hero .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .hero .btn-primary {
+            background-color: var(--color-gold);
+            color: var(--color-charcoal);
+            padding: 0.75rem 2rem;
+            border-radius: 4px;
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        .hero .btn-primary:hover {
+            background-color: var(--color-soft-gold);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(232, 163, 61, 0.4);
+        }
+
+        .hero .btn-secondary {
+            background-color: transparent;
+            color: var(--color-gold);
+            border: 2px solid var(--color-gold);
+            padding: 0.65rem 1.9rem;
+            border-radius: 4px;
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        .hero .btn-secondary:hover {
+            background-color: var(--color-gold);
+            color: var(--color-charcoal);
+            transform: translateY(-3px);
+        }
+
+        .hero .stats {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            font-size: 0.95rem;
+        }
+
+        .hero .stat-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .hero .stat-label {
+            color: var(--color-soft-gold);
+            opacity: 0.9;
+        }
+
+        @media (max-width: 768px) {
+            .hero {
+                padding: 4rem 1.5rem;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero .subheading {
+                font-size: 1rem;
+            }
+
+            .hero .cta-buttons {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .hero .btn-primary,
+            .hero .btn-secondary {
+                width: 100%;
+            }
+
+            .hero .stats {
+                gap: 1rem;
+            }
+        }
+
+        /* === INFO STRIP === */
+        .info-strip {
+            background-color: var(--color-brown);
+            color: var(--color-cream);
+            padding: 1.5rem 2rem;
+        }
+
+        .info-strip .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            text-align: center;
+        }
+
+        .info-strip .item {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .info-strip .icon {
+            font-size: 1.5rem;
+            color: var(--color-gold);
+        }
+
+        .info-strip .label {
+            font-size: 0.85rem;
+            opacity: 0.8;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .info-strip .value {
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        /* === ABOUT SECTION === */
+        .about {
+            background-color: var(--color-cream);
+            padding: 5rem 2rem;
+        }
+
+        .about .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .about h2 {
+            font-family: var(--font-display);
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: var(--color-charcoal);
+        }
+
+        .about p {
+            font-size: 1.05rem;
+            margin-bottom: 1rem;
+            color: var(--color-charcoal);
+            opacity: 0.9;
+        }
+
+        .about .highlight-card {
+            background-color: var(--color-charcoal);
+            color: var(--color-cream);
+            padding: 2rem;
+            border-radius: 8px;
+            border-left: 4px solid var(--color-gold);
+        }
+
+        .about .highlight-card h3 {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--color-gold);
+        }
+
+        .about .stat-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid rgba(232, 163, 61, 0.2);
+        }
+
+        .about .stat-row:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .about .stat-label {
+            opacity: 0.8;
+        }
+
+        .about .stat-value {
+            font-weight: 700;
+            color: var(--color-gold);
+        }
+
+        @media (max-width: 768px) {
+            .about .container {
+                grid-template-columns: 1fr;
+            }
+
+            .about h2 {
+                font-size: 1.75rem;
+            }
+
+            .about {
+                padding: 3rem 1.5rem;
+            }
+        }
+
+        /* === MENU SECTION === */
+        .menu {
+            background-color: #fff;
+            padding: 5rem 2rem;
+        }
+
+        .menu .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .menu h2 {
+            font-family: var(--font-display);
+            font-size: 2.5rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 0.5rem;
+            color: var(--color-charcoal);
+        }
+
+        .menu .subtitle {
+            text-align: center;
+            color: var(--color-gold);
+            margin-bottom: 2rem;
+            font-size: 0.95rem;
+        }
+
+        .menu .tabs {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .menu .tab-btn {
+            background-color: var(--color-cream);
+            color: var(--color-charcoal);
+            border: 2px solid transparent;
+            padding: 0.65rem 1.5rem;
+            border-radius: 24px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .menu .tab-btn:hover {
+            border-color: var(--color-gold);
+            color: var(--color-gold);
+        }
+
+        .menu .tab-btn.active {
+            background-color: var(--color-gold);
+            color: var(--color-charcoal);
+            border-color: var(--color-gold);
+        }
+
+        .menu .tab-content {
+            display: none;
+            animation: fadeIn 0.3s ease-in;
+        }
+
+        .menu .tab-content.active {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .menu .item {
+            border-bottom: 1px solid var(--color-cream);
+            padding-bottom: 1.5rem;
+        }
+
+        .menu .item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 0.5rem;
+        }
+
+        .menu .item-name {
+            font-family: var(--font-display);
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--color-charcoal);
+        }
+
+        .menu .item-price {
+            color: var(--color-rust);
+            font-weight: 700;
+            font-size: 1rem;
+        }
+
+        .menu .item-desc {
+            font-size: 0.9rem;
+            color: var(--color-charcoal);
+            opacity: 0.8;
+        }
+
+        @media (max-width: 768px) {
+            .menu {
+                padding: 3rem 1.5rem;
+            }
+
+            .menu h2 {
+                font-size: 1.75rem;
+            }
+
+            .menu .tab-content.active {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* === GALLERY SECTION === */
+        .gallery {
+            background-color: var(--color-charcoal);
+            padding: 5rem 2rem;
+        }
+
+        .gallery .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .gallery h2 {
+            font-family: var(--font-display);
+            font-size: 2.5rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 3rem;
+            color: var(--color-gold);
+        }
+
+        .gallery .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .gallery .item {
+            aspect-ratio: 1;
+            background: linear-gradient(135deg, var(--color-brown) 0%, var(--color-charcoal) 100%);
+            border-radius: 8px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid var(--color-brown);
+            color: var(--color-soft-gold);
+            font-size: 3rem;
+        }
+
+        .gallery .item:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 30px rgba(232, 163, 61, 0.2);
+            border-color: var(--color-gold);
+        }
+
+        @media (max-width: 768px) {
+            .gallery {
+                padding: 3rem 1.5rem;
+            }
+
+            .gallery h2 {
+                font-size: 1.75rem;
+            }
+
+            .gallery .grid {
+                grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            }
+        }
+
+        /* === REVIEWS SECTION === */
+        .reviews {
+            background-color: var(--color-cream);
+            padding: 5rem 2rem;
+        }
+
+        .reviews .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .reviews h2 {
+            font-family: var(--font-display);
+            font-size: 2.5rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 3rem;
+            color: var(--color-charcoal);
+        }
+
+        .reviews .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .reviews .card {
+            background-color: #fff;
+            padding: 2rem;
+            border-radius: 8px;
+            border-left: 4px solid var(--color-gold);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            transition: var(--transition);
+        }
+
+        .reviews .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+        }
+
+        .reviews .stars {
+            color: var(--color-gold);
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+            letter-spacing: 0.2rem;
+        }
+
+        .reviews .quote {
+            font-size: 1rem;
+            color: var(--color-charcoal);
+            margin-bottom: 1rem;
+            font-style: italic;
+            opacity: 0.9;
+        }
+
+        .reviews .author {
+            font-weight: 600;
+            color: var(--color-charcoal);
+        }
+
+        @media (max-width: 768px) {
+            .reviews {
+                padding: 3rem 1.5rem;
+            }
+
+            .reviews h2 {
+                font-size: 1.75rem;
+            }
+
+            .reviews .grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* === VISIT/CONTACT SECTION === */
+        .visit {
+            background-color: var(--color-brown);
+            color: var(--color-cream);
+            padding: 5rem 2rem;
+        }
+
+        .visit .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: start;
+        }
+
+        .visit h2 {
+            font-family: var(--font-display);
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            color: var(--color-gold);
+        }
+
+        .visit .info-group {
+            margin-bottom: 2rem;
+        }
+
+        .visit .info-label {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--color-soft-gold);
+            opacity: 0.9;
+            margin-bottom: 0.5rem;
+        }
+
+        .visit .info-value {
+            font-size: 1.05rem;
+            line-height: 1.8;
+        }
+
+        .visit .buttons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .visit .btn {
+            background-color: var(--color-gold);
+            color: var(--color-charcoal);
+            padding: 0.75rem 1.75rem;
+            border-radius: 4px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            flex: 1;
+            min-width: 160px;
+            text-align: center;
+        }
+
+        .visit .btn:hover {
+            background-color: var(--color-soft-gold);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(232, 163, 61, 0.3);
+        }
+
+        .visit .map {
+            width: 100%;
+            height: 400px;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+        }
+
+        .visit .map iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        @media (max-width: 768px) {
+            .visit {
+                padding: 3rem 1.5rem;
+            }
+
+            .visit h2 {
+                font-size: 1.75rem;
+            }
+
+            .visit .container {
+                grid-template-columns: 1fr;
+            }
+
+            .visit .map {
+                height: 300px;
+            }
+
+            .visit .buttons {
+                flex-direction: column;
+            }
+
+            .visit .btn {
+                width: 100%;
+            }
+        }
+
+        /* === FOOTER === */
+        footer {
+            background-color: var(--color-charcoal);
+            color: var(--color-cream);
+            padding: 2rem;
+            text-align: center;
+            border-top: 2px solid var(--color-gold);
+        }
+
+        footer p {
+            opacity: 0.85;
+            font-size: 0.95rem;
+        }
+
+        footer a {
+            color: var(--color-gold);
+            font-weight: 600;
+        }
+
+        /* === CONTAINER UTILITY === */
+        .container {
+            width: 100%;
+            padding: 0 2rem;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVIGATION -->
+    <nav>
+        <div class="container">
+            <div class="logo">☕ Crispello</div>
+            <ul class="links" id="navLinks">
+                <li><a href="#about">About</a></li>
+                <li><a href="#menu">Menu</a></li>
+                <li><a href="#gallery">Gallery</a></li>
+                <li><a href="#reviews">Reviews</a></li>
+                <li><a href="#visit">Visit</a></li>
+            </ul>
+            <button class="order-btn" onclick="alert('Order online feature coming soon!')">Order Online</button>
+            <button class="menu-toggle" id="menuToggle">☰</button>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="container">
+            <h1>Pizza, Pasta & Rooftop Views</h1>
+            <p class="subheading">Cozy café experience 4 floors above the city in Bidar, Karnataka</p>
+            <div class="cta-buttons">
+                <button class="btn-primary" onclick="document.getElementById('menu').scrollIntoView()">View Menu</button>
+                <button class="btn-secondary" onclick="openMaps()">Get Directions</button>
+            </div>
+            <div class="stats">
+                <div class="stat-item">
+                    <span class="stat-label">⭐ 3.9</span>
+                    <span>(533 reviews)</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">💰 ₹200–400</span>
+                    <span>per person</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">📍 4th Floor</span>
+                    <span>Rooftop</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- INFO STRIP -->
+    <section class="info-strip">
+        <div class="container">
+            <div class="item">
+                <div class="icon">🕐</div>
+                <div class="label">Hours</div>
+                <div class="value">11 AM – 10 PM Daily</div>
+            </div>
+            <div class="item">
+                <div class="icon">👨‍👩‍👧‍👦</div>
+                <div class="label">Family Friendly</div>
+                <div class="value">Kids' Play Area</div>
+            </div>
+            <div class="item">
+                <div class="icon">🏘️</div>
+                <div class="label">Venue</div>
+                <div class="value">Rooftop Terrace</div>
+            </div>
+            <div class="item">
+                <div class="icon">📞</div>
+                <div class="label">Call Us</div>
+                <div class="value">099867 89784</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section class="about" id="about">
+        <div class="container">
+            <div>
+                <h2>About Cafe Crispello</h2>
+                <p>Welcome to Cafe Crispello, a warm and welcoming rooftop café nestled on the 4th floor of Sapna Continental in Nawadgeri, Bidar. We're all about creating cozy, family-friendly moments over great food and conversation.</p>
+                <p>From authentic wood-fired pizzas to creamy pastas and juicy burgers, every dish is made with love. Our rooftop terrace is perfect for watching the sunset, and kids are always welcome—we even have a dedicated play area so families can relax while children have fun.</p>
+                <p>Open daily from 11 AM to 10 PM, we serve delicious meals at affordable prices: ₹200–400 per person. Whether you're here for a casual lunch, romantic dinner, or family gathering, Cafe Crispello is your spot.</p>
+            </div>
+            <div>
+                <div class="highlight-card">
+                    <h3>Our Stats</h3>
+                    <div class="stat-row">
+                        <span class="stat-label">Rating</span>
+                        <span class="stat-value">3.9 ⭐</span>
+                    </div>
+                    <div class="stat-row">
+                        <span class="stat-label">Reviews</span>
+                        <span class="stat-value">533+</span>
+                    </div>
+                    <div class="stat-row">
+                        <span class="stat-label">Location</span>
+                        <span class="stat-value">4th Floor</span>
+                    </div>
+                    <div class="stat-row">
+                        <span class="stat-label">Price Range</span>
+                        <span class="stat-value">₹200–400</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MENU SECTION -->
+    <section class="menu" id="menu">
+        <div class="container">
+            <h2>Our Menu</h2>
+            <p class="subtitle">Fresh & delicious. Handcrafted daily.</p>
+
+            <div class="tabs">
+                <button class="tab-btn active" data-tab="pizza">🍕 Pizza</button>
+                <button class="tab-btn" data-tab="pasta">🍝 Pasta</button>
+                <button class="tab-btn" data-tab="burgers">🍔 Burgers & More</button>
+            </div>
+
+            <!-- PIZZA TAB -->
+            <div class="tab-content active" id="pizza-tab">
+                <div class="item">
+                    <div class="item-header">
+                        <span class="item-name">Margherita</span>
+                        <span class="item-price">₹199</span>
+                    </div>
+                    <p class="item-desc">Classic Italian with fresh mozzarella, basil & tomato</p>
+                </div>
+                <div class="item">
+                    <div class="item-header">
+                        <span class="item-name">Pepperoni Magic</span>
+                        <span class="item-price">₹249</span>
+                    </div>
+                    <p class="item-desc">Loaded with spicy pepperoni & melted cheese</p>
+                </div>
+                <div class="item">
+                    <div class="item-header">
+                        <span class="item-name">Veggie Paradise</span>
+                        <span class="item-price">₹219</span>
+                    </div>
+                    <p class="item-desc">Bell peppers, onions, mushrooms, olives & fresh herbs</p>
+                </div>
+                <div class="item">
+                    <div class="item-header">
+                        <span class="item-name">BBQ Chicken Supreme</span>
+                        <span class="item-price">₹279</span>
+                    </div>
+                    <p class="item-desc">Tender chicken with BBQ sauce, red onions & cilantro</p>
+                </div>
+                <div class="item">
+                    <div class="item-header">
+                        <span class="item-name">Spicy Tandoori</span>
+                        <span class="item-price">₹269</span>
+                    </div>
+                    <p class="item-desc">Indian-style tandoori chicken with house spices</p>
+                </div>
+                <div class="item">
+                    <div class="item-header">
+                        <span class="item-name">Quattro Formaggi</span>
+                        <span class="item-price">₹289</span>
+                    </div>
+                    <p class="item-desc">Four cheeses—mozzarella, cheddar, feta & ricotta</p>
+                </div>
+            </div>
+
+            <!-- PASTA TAB -->
+            <div class="tab-content" id="pasta-tab">
+                <div class="item">
+                    <div class="item-header">
+                        <span class="item-name">Spaghetti Aglio e Olio</span>
+                        <span class="item-price">₹189</span>
+                    </div>
+                    <p class="item-desc">Garlic, olive oil, red chili & fresh parsley</p>
+                </div>
+                <div class="item">
+                    <div class="item-header">
+                        <span class="item-name">Penne Arrabbiata</span>
+                        <span class="item-price">₹209</span>
+                    </div>
+                    <p class="item-desc">Spicy tomato sauce with a kick of chili</p>
+                </div>
+                <div class="item">
+                    <div class="item-header">
+                        <span class="item-name">Fettuccine Alfredo</span>
+                        <span class="item-price">₹239</span>
+                    </div>
+                    <p class="item-desc">Creamy parmesan sauce over fresh fettuccine</p>
+                </div>
+                <div class="item">
+                    <div class="item-header">
+                        <span class="item-name">Carbonara</span>
+                        <span class="item-price">₹259</span>
+                    </div>
+                    <p class="item-desc">Bacon, egg, parmesan & black pepper—authentic Italian</p>
+                </div>
+                <div class="item">
+                    <div class="item-header">
+                        <span class="item-name">Bolognese</span>
+                        <span class="item-price">₹249</span>
+                    </div>
+                    <p class="item-desc">Rich meat sauce slow-cooked with herbs & tomatoes</p>
+                </div>
+                <div class="item">
+                    <div class="item-header">
+                        <span class="item-name">Seafood Pasta</span>
+                        <span class="item-price">₹299</span>
+                    </div>
+                    <p class="item-desc">Shrimp, clams & squid in white wine garlic sauce</p>
+                </div>
+            </div>
+
+            <!-- BURGERS & MORE TAB -->
+            <div class="tab-content" id="burgers-tab">
+                <div class="item">
+                    <div class="item-header">
+                        <span class="item-name">Classic Cheeseburger</span>
+                        <span class="item-price">₹199</span>
+                    </div>
+                    <p class="item-desc">Juicy patty, melted cheddar, lettuce, tomato & special sauce</p>
+                </div>
+                <div class="item">
+                    <div class="item-header">
+                        <span class="item-name">Spicy Jalapeño Burger</span>
+                        <span class="item-price">₹229</span>
+                    </div>
+                    <p class="item-desc">Beef patty with jalapeños, pepper jack & chipotle mayo</p>
+                </div>
+                <div class="item">
+                    <div class="item-header">
+                        <span class="item-name">Crispy Chicken Burger</span>
+                        <span class="item-price">₹209</span>
+                    </div>
+                    <p class="item-desc">Golden fried chicken breast with coleslaw & ranch</p>
+                </div>
+                <div class="item">
+                    <div class="item-header">
+                        <span class="item-name">Paneer Tikka Sandwich</span>
+                        <span class="item-price">₹179</span>
+                    </div>
+                    <p class="item-desc">Spiced paneer with mint chutney & grilled peppers</p>
+                </div>
+                <div class="item">
+                    <div class="item-header">
+                        <span class="item-name">Loaded Nachos</span>
+                        <span class="item-price">₹229</span>
+                    </div>
+                    <p class="item-desc">Crispy nacho chips, cheese, jalapeños, sour cream & salsa</p>
+                </div>
+                <div class="item">
+                    <div class="item-header">
+                        <span class="item-name">Garlic Bread with Dip</span>
+                        <span class="item-price">₹149</span>
+                    </div>
+                    <p class="item-desc">Crispy toasted bread with fresh garlic butter & marinara</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GALLERY SECTION -->
+    <section class="gallery" id="gallery">
+        <div class="container">
+            <h2>Our Space</h2>
+            <div class="grid">
+                <div class="item" title="Rooftop Terrace">🏘️</div>
+                <div class="item" title="Wood-fired Pizza">🍕</div>
+                <div class="item" title="Kids' Play Area">🎪</div>
+                <div class="item" title="Interior Vibes">✨</div>
+                <div class="item" title="Fresh Pasta">🍝</div>
+                <div class="item" title="Evening Ambience">🌅</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- REVIEWS SECTION -->
+    <section class="reviews" id="reviews">
+        <div class="container">
+            <h2>What Guests Say</h2>
+            <div class="grid">
+                <div class="card">
+                    <div class="stars">⭐⭐⭐⭐⭐</div>
+                    <p class="quote">"Amazing rooftop views and delicious pizza! The kids loved the play area, and the prices are so reasonable. We'll definitely be back soon."</p>
+                    <p class="author">— Priya Sharma</p>
+                </div>
+                <div class="card">
+                    <div class="stars">⭐⭐⭐⭐⭐</div>
+                    <p class="quote">"Authentic Italian pasta and such a warm, welcoming atmosphere. Perfect spot for a casual family dinner. Highly recommend!"</p>
+                    <p class="author">— Rahul Desai</p>
+                </div>
+                <div class="card">
+                    <div class="stars">⭐⭐⭐⭐</div>
+                    <p class="quote">"Great food, cozy vibes, and the rooftop terrace is perfect for sunset. A hidden gem in Bidar. Wish they had more seating!"</p>
+                    <p class="author">— Anjali Kapoor</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- VISIT/CONTACT SECTION -->
+    <section class="visit" id="visit">
+        <div class="container">
+            <div>
+                <h2>Visit Us</h2>
+                
+                <div class="info-group">
+                    <div class="info-label">📍 Address</div>
+                    <div class="info-value">
+                        4th Floor, Sapna Continental<br>
+                        Udgir Rd, Above Kamat Hotel<br>
+                        Beside Sitara Restaurant<br>
+                        Nawadgeri, Bidar<br>
+                        Karnataka 585401
+                    </div>
+                </div>
+
+                <div class="info-group">
+                    <div class="info-label">🕐 Hours</div>
+                    <div class="info-value">
+                        Monday – Sunday<br>
+                        11:00 AM – 10:00 PM
+                    </div>
+                </div>
+
+                <div class="info-group">
+                    <div class="info-label">📞 Phone</div>
+                    <div class="info-value">
+                        <a href="tel:+919986789784">099867 89784</a>
+                    </div>
+                </div>
+
+                <div class="info-group">
+                    <div class="info-label">💰 Cost for Two</div>
+                    <div class="info-value">₹400–800</div>
+                </div>
+
+                <div class="buttons">
+                    <a href="tel:+919986789784" class="btn">☎️ Call Now</a>
+                    <button class="btn" onclick="openMaps()">🗺️ Open in Maps</button>
+                </div>
+            </div>
+
+            <div class="map">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3796.6859584045206!2d76.42068832343051!3d17.36256898261847!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bcf33a4bb91cb5d%3A0x9f3f9f9f9f9f9f9f!2sNawadgeri%2C%20Bidar%2C%20Karnataka!5e0!3m2!1sen!2sin!4v1234567890" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>© 2024 Cafe Crispello. Rooftop café in Bidar, Karnataka. Handcrafted with ☕ by the Crispello team.</p>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+
+        menuToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // Close menu when a link is clicked
+        navLinks.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+            });
+        });
+
+        // Menu tab switching
+        const tabButtons = document.querySelectorAll('.tab-btn');
+        const tabContents = document.querySelectorAll('.tab-content');
+
+        tabButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const tabName = button.dataset.tab;
+
+                // Remove active class from all buttons and contents
+                tabButtons.forEach(btn => btn.classList.remove('active'));
+                tabContents.forEach(content => content.classList.remove('active'));
+
+                // Add active class to clicked button and corresponding content
+                button.classList.add('active');
+                document.getElementById(`${tabName}-tab`).classList.add('active');
+            });
+        });
+
+        // Open Google Maps
+        function openMaps() {
+            const address = "4th Floor, Sapna Continental, Udgir Rd, Nawadgeri, Bidar, Karnataka 585401";
+            const encodedAddress = encodeURIComponent(address);
+            window.open(`https://www.google.com/maps/search/${encodedAddress}`, '_blank');
+        }
+
+        // Smooth scroll behavior for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const href = this.getAttribute('href');
+                if (href !== '#') {
+                    e.preventDefault();
+                    const target = document.querySelector(href);
+                    if (target) {
+                        target.scrollIntoView({ behavior: 'smooth' });
+                    }
+                }
+            });
+        });
+
+        // Accessibility: Focus visible states
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Tab') {
+                document.body.classList.add('keyboard-nav');
+            }
+        });
+
+        document.addEventListener('click', () => {
+            document.body.classList.remove('keyboard-nav');
+        });
+    </script>
+
+</body>
+</html>
